@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Birthday</title>
+
+<style>
+
+body{
+margin:0;
+background:#cfe8ff;
+font-family:"Comic Sans MS",cursive;
+overflow:hidden;
+}
+
+.page{
+display:none;
+height:100vh;
+width:100vw;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+padding:20px;
+box-sizing:border-box;
+}
+
+.active{
+display:flex;
+}
+
+button{
+padding:14px 30px;
+font-size:18px;
+border:none;
+border-radius:12px;
+background:#4ea5ff;
+color:white;
+cursor:pointer;
+margin-top:20px;
+transition:0.2s;
+}
+
+button:active{
+transform:scale(0.9);
+}
+
+img{
+max-width:85%;
+}
+
+.bubble{
+background:white;
+padding:15px 20px;
+border-radius:25px;
+max-width:80%;
+margin-bottom:15px;
+box-shadow:0 5px 10px rgba(0,0,0,0.15);
+min-height:40px;
+}
+
+.gallery-big{
+width:90%;
+border-radius:12px;
+}
+
+.gallery-grid{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:8px;
+margin-top:15px;
+}
+
+.gallery-grid img{
+width:100%;
+border-radius:10px;
+}
+
+video{
+width:90%;
+border-radius:12px;
+}
+
+.classic{
+font-family:"Times New Roman",serif;
+}
+
+.letter{
+font-family:"Times New Roman",serif;
+max-width:800px;
+line-height:1.7;
+overflow-y:auto;
+height:65vh;
+padding:10px;
+text-align:left;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<audio id="bgMusic" loop>
+<source src="musikmu.mp3">
+</audio>
+
+<!-- START -->
+
+<div class="page active" id="startPage">
+
+<button onclick="startWebsite()">Ayo Mulai!</button>
+
+</div>
+
+<!-- BEAR -->
+
+<div class="page" id="bearPage">
+
+<div class="bubble" id="chatText"></div>
+
+<img src="bear.gif">
+
+<button id="nextBear" onclick="nextPage('gallery1')" style="display:none;">Next</button>
+
+</div>
+
+<!-- GALLERY 1 -->
+
+<div class="page" id="gallery1">
+
+<h2>Our Gallery</h2>
+
+<img src="foto1.png" class="gallery-big">
+
+<p class="classic">
+25 agustus 2025, pertama kalinya kita bertemu, dan dari sinilah semuanya dimulai.
+</p>
+
+<div class="gallery-grid">
+
+<img src="foto2.png">
+<img src="foto3.png">
+<img src="foto4.png">
+<img src="foto5.png">
+<img src="foto6.png">
+<img src="foto7.png">
+
+</div>
+
+<button onclick="nextPage('gallery2')">Next</button>
+
+</div>
+
+<!-- GALLERY 2 -->
+
+<div class="page" id="gallery2">
+
+<div class="gallery-grid">
+
+<img src="foto8.png">
+<img src="foto9.png">
+<img src="foto10.png">
+<img src="foto11.png">
+<img src="foto12.png">
+<img src="foto13.png">
+<img src="foto14.png">
+<img src="foto15.png">
+<img src="foto16.png">
+<img src="foto17.png">
+<img src="foto18.png">
+<img src="foto19.png">
+
+</div>
+
+<button onclick="nextPage('videoPage')">Next</button>
+
+</div>
+
+<!-- VIDEO -->
+
+<div class="page" id="videoPage">
+
+<p>let's celebrate yourself! tonton video dibawah inii yaa ^_^</p>
+
+<video id="videoUcapan" controls>
+<source src="video.mp4">
+</video>
+
+<button onclick="nextPage('suratPage')">Next</button>
+
+</div>
+
+<!-- SURAT -->
+
+<div class="page" id="suratPage">
+
+<h2>message for u</h2>
+
+<img src="surat.gif">
+
+<button id="openBtn" onclick="nextPage('ucapan1')" style="display:none;">Open</button>
+
+</div>
+
+<!-- UCAPAN 1 -->
+
+<div class="page" id="ucapan1">
+
+<div class="letter">
+
+<p><i>for, the most person who i love</i></p>
+
+<p>
+hai, gimana kabarnya ? kalau kamu sudaa bisa buka link ini berarti tandanya paket yang aku kirim sudaa sampai di kamu ya? wahhh , akuu gatauu paket ini bakal sampai kapan ke kamu.
+</p>
+
+<p>
+aku pernah liat satu postingan yang kamu like tentang “dirayakan”. dari situ aku tau bahwa jarang ada orang yang merayakan hal kecil tentang diri kamu.
+</p>
+
+<p>
+jadi aku mau jadi orang yang merayakan hal kecil itu. aku mau nunjukin kalau kamu pantas untuk dirayakan.
+</p>
+
+<p>
+ehmm soal hadiah nyaa maaf yaa kaloo ga seberapa. maaf belum bisa ngasih sesuatu yang mahal hehe.
+</p>
+
+<p>
+oh iyaa kamuu tauu ga kenapa aku pakai lagu “lihat kebunku”? karena itu salah satu lagu favorit aku.
+</p>
+
+<button onclick="nextPage('ucapan2')">Next</button>
+
+</div>
+
+</div>
+
+<!-- UCAPAN 2 -->
+
+<div class="page" id="ucapan2">
+
+<div class="letter">
+
+<p>
+aku seneng bisa kenal kamu sampai sekarang. makasih yaa udah mau nemenin aku yang hidupnya sepi ini.
+</p>
+
+<p>
+meskipun akhir akhir ini aku ngerasa kamu sedikit berbeda. tapi aku berharap itu cuma perasaan aku aja.
+</p>
+
+<p>
+tapi satu hal yang harus kamu tau, aku beneran sayang kamu banyak banyak.
+</p>
+
+<p>
+selamat ulang tahun sayangg.. semoga panjang umur dan sehat selalu yaa.
+</p>
+
+<p>
+ehmm mungkin ituu aja dari aku. semoga kamu suka dengan apa yang aku beri.
+</p>
+
+<p><i>from, the person who loves u</i></p>
+
+</div>
+
+</div>
+
+<script>
+
+const music=document.getElementById("bgMusic")
+
+function startWebsite(){
+
+music.play()
+
+document.getElementById("startPage").classList.remove("active")
+document.getElementById("bearPage").classList.add("active")
+
+startChat()
+
+}
+
+function nextPage(id){
+
+document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"))
+document.getElementById(id).classList.add("active")
+
+if(id==="suratPage"){
+
+setTimeout(()=>{
+document.getElementById("openBtn").style.display="block"
+},3000)
+
+}
+
+}
+
+const messages=[
+"hai sayangg",
+"gimana kabar kamu",
+"semoga kamu baik baik ajaa yaa",
+"aku mau nunjukin banyak hal disini",
+"jangan lupa lihat sampai habis yaa"
+]
+
+let index=0
+
+function typeWriter(text,callback){
+
+let i=0
+const chat=document.getElementById("chatText")
+chat.innerHTML=""
+
+let typing=setInterval(()=>{
+
+chat.innerHTML+=text.charAt(i)
+
+i++
+
+if(i>=text.length){
+
+clearInterval(typing)
+
+setTimeout(()=>{
+chat.innerHTML=""
+callback()
+},1500)
+
+}
+
+},80)
+
+}
+
+function startChat(){
+
+function next(){
+
+if(index<messages.length){
+
+typeWriter(messages[index],function(){
+
+index++
+
+if(index<messages.length){
+
+next()
+
+}else{
+
+document.getElementById("nextBear").style.display="block"
+
+}
+
+})
+
+}
+
+}
+
+next()
+
+}
+
+const video=document.getElementById("videoUcapan")
+
+video.addEventListener("play",()=>{
+
+music.volume=0.2
+
+})
+
+video.addEventListener("pause",()=>{
+
+music.volume=1
+
+})
+
+video.addEventListener("ended",()=>{
+
+music.volume=1
+
+})
+
+</script>
+
+</body>
+</html>
